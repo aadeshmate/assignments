@@ -1,0 +1,5 @@
+
+SENTENCE_TRANSFORMER_MODEL = "all-miniLM-L6-v2"
+CROSS_ENCODER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+MODEL = 'llama3.2'
+DEFAULT_TEMPERATURE = 0.7
