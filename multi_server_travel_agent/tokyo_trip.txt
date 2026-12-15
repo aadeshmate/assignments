@@ -1,5 +1,5 @@
 Tokyo Trip Budget (in JPY)
-Hotel: 80000
+Hotel: 100000
 Flights: 10000
 Food: 30000
 Local transport: 15000

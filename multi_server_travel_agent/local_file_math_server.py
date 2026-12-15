@@ -9,15 +9,16 @@ def read_expense_file(filepath:str)->str:
         with open(filepath,'r') as file:
             return file.read()
     except Exception as e:
-        return e
+        return str(e)
 
 @mcp.tool()
 def calculate_expression(expression:str)->str:
     try:
+        print("INSIDE caluclate Expression")
         node = ast.parse(expression,mode='eval')
-        return str(eval(compile(node,'<string>',eval)))
+        return str(eval(compile(node,'<string>','eval')))
     except Exception as e:
-            return e
+            return str(e)
 
 if __name__ == "__main__":
      mcp.run() 

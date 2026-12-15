@@ -105,11 +105,20 @@ async def run_multi_server_agent():
             {
                 "role": "system",
                 "content": (
-                    "You are a travel-planning assistant with access to MCP tools "
-                    "from two servers: a local server that can read text files and do "
-                    "arithmetic, and a remote server that returns live currency "
-                    "exchange rates.\n\n"
-                    "Use the tools to answer; do not guess numbers or invent rates."
+                    "You are a travel-planning assistant with MCP tools from two servers: "
+                    "a local server that reads text files and does arithmetic, and a remote "
+                    "server that returns live currency rates.\n\n"
+                    "RULES:\n"
+                    "1. Only state numbers that a tool returned. Never do mental math and "
+                    "never invent a total — always use calculate_expression to add numbers.\n"
+                    "2. calculate_expression takes ONLY a plain arithmetic expression made of "
+                    "digits and + - * / and parentheses, e.g. '12+34+56'. Do not include "
+                    "variable names, words, units, currency symbols, comments, or file names, "
+                    "and make sure every '(' is closed.\n"
+                    "3. To total the costs, take the amounts you read from the file and put "
+                    "them directly into one expression like 'a+b+c' using their actual values.\n"
+                    "4. If a tool returns an error, fix the input and call it again. Do NOT give "
+                    "a final answer until calculate_expression has succeeded."
                 ),
             },
             {
@@ -151,7 +160,7 @@ def create_sample_trip_file():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tokyo_trip.txt")
     content = (
         "Tokyo Trip Budget (in JPY)\n"
-        "Hotel: 80000\n"
+        "Hotel: 100000\n"
         "Flights: 10000\n"
         "Food: 30000\n"
         "Local transport: 15000\n"
